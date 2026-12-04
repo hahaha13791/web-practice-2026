@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .btn_like {
+            width: 200px;
+            height: 100px;
+            background-color: gray;
+        }
+        .btn_like.liked {
+            background-color: pink;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn_like">좋아요!</button>
+    <button class="btn_like">좋아요!</button>
+    <button class="btn_like">좋아요!</button>
+
+    <script>
+        const btnList = document.querySelectorAll('.btn_like');
+        
+        btnList.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                btn.classList.toggle('liked');
+            })
+        })
+    </script>
+</body>
+</html>

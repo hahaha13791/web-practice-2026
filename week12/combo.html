@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .combo {
+        position: relative;
+        width: 200px;
+    }
+    .combo_btn {
+        padding: 10px;
+        border: 1px solid #ccc;
+        cursor: pointer;
+    }
+    .combo_list {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        border: 1px solid #ccc;
+    }
+    .combo_list li {
+        padding: 10px;
+        cursor: pointer;
+    }
+    .open .combo_list {
+        display: block;
+    }
+    </style>
+</head>
+<body>
+    <div class="combo">
+    <div class="combo_btn">선택하세요</div>
+    <ul class="combo_list">
+        <li>수박</li>
+        <li>사과</li>
+        <li>망고</li>
+    </ul>
+    </div>
+
+    <script>
+        const combo = document.querySelector('.combo');
+        const btn = document.querySelector('.combo_btn');
+        const comboList = document.querySelectorAll('.combo_list li');
+
+        btn.addEventListener('click', function() {
+        combo.classList.toggle('open');
+        });
+
+        comboList.forEach(function(item) {
+        item.addEventListener('click', function() {
+            btn.textContent = item.textContent;
+            combo.classList.remove('open');
+        });
+        });
+    </script>
+</body>
+</html>
